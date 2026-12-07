@@ -1,0 +1,66 @@
+# Build products and local editor state
+**/[Bb]in/
+**/[Oo]bj/
+**/target/
+**/publish/
+.vs/
+*.user
+*.suo
+*.pdb
+*.dmp
+*.log
+
+# Local installations, libraries and user data
+/components/
+/runtime/
+/local/
+/Data Logs/
+saves/
+savestates/
+cache/
+covers/
+logs/
+library.json
+engines.json
+.env
+.env.*
+
+# Games, disc and cartridge images, firmware, packages and native binaries
+*.[iI][sS][oO]
+*.[xX][iI][sS][oO]
+*.[cC][sS][oO]
+*.[cC][hH][dD]
+*.[gG][cC][mM]
+*.[gG][cC][zZ]
+*.[rR][vV][zZ]
+*.[wW][bB][fF][sS]
+*.[wW][uU][dD]
+*.[wW][uU][xX]
+*.[nN][eE][sS]
+*.[rR][oO][mM]
+*.[bB][iI][nN]
+*.[pP][bB][pP]
+*.[pP][kK][gG]
+*.[eE][lL][fF]
+*.[xX][bB][eE]
+*.[xX][eE][xX]
+*.[rR][pP][fF]
+*.[nN][sS][pP]
+*.[xX][cC][iI]
+*.[dD][lL][lL]
+*.[eE][xX][eE]
+*.[zZ][iI][pP]
+*.[rR][aA][rR]
+*.7[zZ]
+
+# Additional disc images, saves and screenshots
+*.[iI][mM][gG]
+*.[cC][uU][eE]
+*.[dD][aA][xX]
+*.[cC][dD][iI]
+*.[mM][dD][fF]
+*.[mM][dD][sS]
+*.[sS][aA][vV]
+*.[sS][rR][mM]
+screenshots/
+captures/
