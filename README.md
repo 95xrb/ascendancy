@@ -20,15 +20,15 @@ ACE scanează dosarele tale de jocuri și organizează colecția în grilă sau 
 | Platformă | Suport în această ediție |
 | --- | --- |
 | **NES** | Rulare integrată prin Ascendancy Core pentru cartușe iNES NTSC cu mapper 0. |
-| **PSP** | Rulare cu o componentă compatibilă și fișierele ei de sistem. |
-| **PlayStation 2** | Rulare cu o componentă compatibilă și BIOS propriu. |
-| **Xbox Series X / S** | Identificare din `MicrosoftGame.config` și lansare experimentală cu motorul opțional compilat din sursă. |
+| **PSP** | Motorul și fișierele sale de sistem sunt în pachetul Windows v0.2.0. |
+| **PlayStation 2** | Motorul este în pachetul Windows v0.2.0. Adaugă BIOS-ul de 4 MiB extras din consola ta. |
+| **Xbox Series X / S** | Motorul experimental este în pachetul Windows v0.2.0. Alege dosarul extras care conține `MicrosoftGame.config` și executabilul. |
 | **Alte platforme** | Identificarea formatelor acceptate de bibliotecă. |
 
 ## Cerințe
 
 - Un PC cu **Windows x64**. Pachetul portabil include runtime-ul .NET.
-- Fișierele tale de joc. Pentru PSP și PS2, pregătește componentele de mai jos.
+- Fișierele tale de joc. Pentru PS2 ai nevoie și de BIOS-ul consolei tale.
 
 ## Pornire rapidă
 
@@ -39,13 +39,13 @@ ACE scanează dosarele tale de jocuri și organizează colecția în grilă sau 
 
 Folosește `F11` pentru ecran complet și `F7` pentru proporțiile imaginii. Maparea tastelor este în **Ajutor → Comenzi de joc…**.
 
-Pachetul descărcabil **v0.1.0** oferă indexare pentru Xbox Series. Pentru lansare, folosește pașii de compilare de mai jos.
+Pentru PS2, deschide **Setări → Dosar BIOS PlayStation 2** și copiază acolo BIOS-ul. Motorul Xbox Series este experimental și este destinat configurațiilor NVIDIA RTX cu SSD și 32 GB RAM. Titlurile care folosesc texturi BCPack necesită tabelele formatului, furnizate separat ca `bcpack-tables.bin` lângă `Ace.XboxSeries.exe` sau prin calea din `VICTORY_BCPACK_TABLES`.
 
 <details>
-<summary>Configurare PSP și PlayStation 2</summary>
+<summary>Configurare pentru builduri din sursă</summary>
 
 - **PSP**. Pune `Ace.Psp.dll` și `system/ACE` în `components/psp`. Este acceptată și combinația `ppsspp_libretro.dll` cu `system/PPSSPP`. Dosarul de sistem trebuie să conțină `compat.ini`.
-- **PlayStation 2**. Pune `Ace.Ps2.dll` sau `pcsx2_libretro.dll` în `components/ps2`. Adaugă BIOS-ul propriu din **Setări → Dosar BIOS PlayStation 2**.
+- **PlayStation 2**. Pune `Ace.Ps2.dll` sau `pcsx2_libretro.dll` în `components/ps2`.
 
 </details>
 
@@ -94,4 +94,4 @@ dotnet run --project ports/Ace.Ps5.Shader.Verify -c Release
 
 </details>
 
-Vezi [changelog-ul](CHANGELOG.md) pentru schimbările față de pachetul v0.1.0.
+Vezi [changelog-ul](CHANGELOG.md) pentru istoricul versiunilor.
