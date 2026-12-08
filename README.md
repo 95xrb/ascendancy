@@ -41,7 +41,7 @@ Dintr-o clonă Git, rulează `git lfs pull` și deschide `ACE.exe` din rădăcin
 
 Folosește `F11` pentru ecran complet și `F7` pentru proporțiile imaginii. Maparea tastelor este în **Ajutor → Comenzi de joc…**, iar versiunea instalată se vede din **Ajutor → Despre ACE…**.
 
-Pentru PS2, deschide **Setări → Dosar BIOS PlayStation 2** și copiază acolo BIOS-ul. Motorul Xbox Series este experimental și este destinat configurațiilor NVIDIA RTX cu SSD și 32 GB RAM. Motorul Standard include tabelele BCPack. Poți încărca alte tabele prin `VICTORY_BCPACK_TABLES` sau din `bcpack-tables.bin` de lângă `Ace.XboxSeries.exe`.
+Pentru PS2, deschide **Setări → Dosar BIOS PlayStation 2** și copiază acolo BIOS-ul. Motorul Xbox Series este experimental și este destinat configurațiilor NVIDIA RTX cu SSD și 32 GB RAM. Motorul Standard include tabelele BCPack. Poți încărca alte tabele prin `ACE_BCPACK_TABLES` sau din `bcpack-tables.bin` de lângă `Ace.XboxSeries.exe`.
 
 <details>
 <summary>Configurare pentru builduri din sursă</summary>
