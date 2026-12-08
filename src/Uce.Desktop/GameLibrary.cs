@@ -16,6 +16,7 @@ internal sealed class LibraryPreferences
     public PictureMode Picture { get; set; } = PictureMode.Wide;
     public PictureMode XboxPicture { get; set; } = PictureMode.Fill;
     public bool XboxEnhancedRenderer { get; set; } = true;
+    public string? XboxEnhancedDirectory { get; set; }
     public string? Controller { get; set; }
     public Dictionary<string, GameDetails> Details { get; init; } = new();
 }

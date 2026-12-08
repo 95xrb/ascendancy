@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.2.1
+
+- ACE poate folosi un motor Xbox Series **Enhanced** dintr-un dosar ales din **Setări → Randare Xbox Series**. Bara de stare arată motorul folosit în sesiunea curentă.
+- Contorul FPS al motorului Standard pornește ascuns și folosește un font mai mic. `F9` îl comută, iar `F10` deschide setările.
+- Motorul Standard păstrează calea `VICTORY_BCPACK_TABLES` în timpul lansării.
+- Versiunea aplicației apare în **Ajutor → Despre ACE…**.
+
 ## v0.2.0
 
 - Adăugată sursa motorului standard Xbox Series și comanda de compilare `./build-windows.ps1 -IncludeXboxSeries`.

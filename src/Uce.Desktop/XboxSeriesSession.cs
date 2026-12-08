@@ -7,8 +7,8 @@ namespace Uce;
 internal sealed class XboxSeriesSession : IDisposable
 {
     private static string ComponentPath => Path.Combine(AppContext.BaseDirectory, "components", "xbox-series", "Ace.XboxSeries.exe");
-    private static string EnhancedDirectory => Path.Combine(AppContext.BaseDirectory, "components", "xbox-series", "enhanced");
-    private static string EnhancedPath => Path.Combine(EnhancedDirectory, "Ace.XboxSeries.Enhanced.exe");
+    internal static string DefaultEnhancedDirectory => Path.Combine(AppContext.BaseDirectory, "components", "xbox-series", "enhanced");
+    internal const string EnhancedExecutable = "Ace.XboxSeries.Enhanced.exe";
     private static string RuntimeDirectory => Environment.GetEnvironmentVariable("UCE_XBOX_HOME") ??
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "UCE", "XboxSeries");
     internal static string LogDirectory => Path.Combine(RuntimeDirectory, "logs");
@@ -23,11 +23,16 @@ internal sealed class XboxSeriesSession : IDisposable
     private nint child;
     private Rectangle lastDestination;
 
-    internal static bool EnhancedReady => File.Exists(EnhancedPath) &&
-        Directory.Exists(Path.Combine(EnhancedDirectory, "shader-replace"));
+    internal static string? FindEnhanced(string? directory)
+    {
+        var executable = Path.Combine(directory ?? DefaultEnhancedDirectory, EnhancedExecutable);
+        return File.Exists(executable) ? executable : null;
+    }
+
     internal static bool StandardReady => File.Exists(ComponentPath);
-    internal static bool ComponentReady => EnhancedReady || StandardReady;
+    internal static bool ComponentReady(string? directory) => StandardReady || FindEnhanced(directory) is not null;
     internal bool Enhanced { get; }
+    internal string RendererName => Enhanced ? "Enhanced" : "Standard";
     internal bool HasExited => process.HasExited;
     internal int ReportExit()
     {
@@ -38,7 +43,7 @@ internal sealed class XboxSeriesSession : IDisposable
             log?.WriteLine($"ACE: renderer exit {code} (0x{unchecked((uint)code):X8})");
         return code;
     }
-    internal XboxSeriesSession(string path, nint canvas, string profile, bool preload, bool preferEnhanced,
+    internal XboxSeriesSession(string path, nint canvas, string profile, bool preload, bool preferEnhanced, string? enhancedDirectory,
         string[]? titleArguments = null)
     {
         var package = XboxSeriesTitle.FindPackage(path) ?? throw new InvalidDataException("Executabilul Scarlett nu a fost găsit.");
@@ -48,9 +53,10 @@ internal sealed class XboxSeriesSession : IDisposable
         log = new StreamWriter(logPath);
         relaunchPath = Path.ChangeExtension(logPath, ".restart");
         var console = XboxSeriesProfiles.ConsoleName(profile);
-        Enhanced = EnhancedReady && (preferEnhanced || !StandardReady);
-        var executable = Enhanced ? EnhancedPath : ComponentPath;
-        log.WriteLine($"ACE {console}, renderer {(Enhanced ? "enhanced" : "standard")} | {DateTime.UtcNow:O} | {executable}");
+        var enhancedPath = FindEnhanced(enhancedDirectory);
+        Enhanced = enhancedPath is not null && (preferEnhanced || !StandardReady);
+        var executable = Enhanced ? enhancedPath! : ComponentPath;
+        log.WriteLine($"ACE {console}, renderer {RendererName} | {DateTime.UtcNow:O} | {executable}");
         log.Flush();
         var start = new ProcessStartInfo(executable)
         {
@@ -58,6 +64,10 @@ internal sealed class XboxSeriesSession : IDisposable
             UseShellExecute = false, CreateNoWindow = true,
             RedirectStandardOutput = true, RedirectStandardError = true
         };
+        var sharedBcpackTables = Path.Combine(Path.GetDirectoryName(ComponentPath)!, "bcpack-tables.bin");
+        if (Enhanced && !File.Exists(Path.Combine(start.WorkingDirectory, "bcpack-tables.bin")) && File.Exists(sharedBcpackTables))
+            start.Environment.TryAdd("VICTORY_BCPACK_TABLES", sharedBcpackTables);
+
         var parent = ((nuint)canvas).ToString(CultureInfo.InvariantCulture);
         if (Enhanced)
         {
@@ -75,7 +85,7 @@ internal sealed class XboxSeriesSession : IDisposable
             start.Environment["LARP_CACHE_DIR"] = Path.Combine(RuntimeDirectory, "cache-enhanced");
             start.Environment["LARP_DATA_DIR"] = Path.Combine(RuntimeDirectory, "data");
             start.Environment.TryAdd("LARP_SDL_PATH", AppContext.BaseDirectory);
-            start.Environment.TryAdd("LARP_PERF_OVERLAY", "mini");
+            start.Environment.TryAdd("LARP_PERF_OVERLAY", "off");
             start.Environment.TryAdd("LARP_LOG", "info");
             var nvidia = Path.Combine(RuntimeDirectory, "nvidia-sdk", "Streamline", "bin", "x64");
             if (File.Exists(Path.Combine(nvidia, "nvngx_dlss.dll")))

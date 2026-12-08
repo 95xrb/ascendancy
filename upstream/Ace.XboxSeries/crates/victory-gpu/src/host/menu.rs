@@ -29,7 +29,7 @@ use windows::Win32::Foundation::HWND;
 use windows::Win32::Graphics::Direct3D12::*;
 use windows::Win32::Graphics::Dxgi::Common::*;
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    GetAsyncKeyState, VK_DOWN, VK_ESCAPE, VK_LBUTTON, VK_OEM_PLUS, VK_LEFT, VK_RETURN, VK_RIGHT, VK_TAB, VK_UP,
+    GetAsyncKeyState, VK_DOWN, VK_ESCAPE, VK_F9, VK_F10, VK_LBUTTON, VK_OEM_PLUS, VK_LEFT, VK_RETURN, VK_RIGHT, VK_TAB, VK_UP,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{GA_ROOT, GetAncestor, GetForegroundWindow, GetWindowThreadProcessId};
 
@@ -394,7 +394,7 @@ fn keys() -> &'static Mutex<Vec<u16>> {
     static KEYS: OnceLock<Mutex<Vec<u16>>> = OnceLock::new();
     KEYS.get_or_init(|| {
         let _ = std::thread::Builder::new().name("settings menu keys".into()).spawn(|| {
-            const WATCHED: [u16; 8] = [VK_OEM_PLUS, VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, VK_RETURN, VK_ESCAPE, VK_TAB];
+            const WATCHED: [u16; 10] = [VK_OEM_PLUS, VK_F9, VK_F10, VK_UP, VK_DOWN, VK_LEFT, VK_RIGHT, VK_RETURN, VK_ESCAPE, VK_TAB];
             let mut was = [false; WATCHED.len()];
             loop {
                 std::thread::sleep(Duration::from_millis(10));
@@ -1104,6 +1104,14 @@ impl Menu {
 
     fn handle_key(&mut self, vk: u16) {
         let open = Self::open();
+        if !open && vk == VK_F9 {
+            if let Some(i) = ITEMS.iter().position(|item| item.var == "VICTORY_FPS_LINE") {
+                let visible = fps_line_on().load(Ordering::Relaxed);
+                self.values[i] = if visible { "0" } else { "1" }.to_owned();
+                self.apply_live(i);
+            }
+            return;
+        }
         // Esc in the key bindings: a wait for a key ends, else back to the settings.
         if open && vk == VK_ESCAPE && let Some(b) = self.binds.as_mut() {
             if b.waiting.take().is_none() {
@@ -1120,8 +1128,8 @@ impl Menu {
             self.changed = true;
             return;
         }
-        if vk == VK_OEM_PLUS || (open && vk == VK_ESCAPE) {
-            crate::SETTINGS_MENU_OPEN.store(!open && vk == VK_OEM_PLUS, Ordering::Relaxed);
+        if matches!(vk, VK_OEM_PLUS | VK_F10) || (open && vk == VK_ESCAPE) {
+            crate::SETTINGS_MENU_OPEN.store(!open, Ordering::Relaxed);
             self.note.clear();
             self.picking = false;
             self.binds = None;
@@ -1316,7 +1324,7 @@ impl Menu {
         if self.changed && let Some(buffers) = &self.buffers && let Some(colors) = colours(format) {
             let pitch = buffers.pitch as usize;
             let mut picture = if let Some(fps) = &line {
-                painted(std::slice::from_ref(fps), scale, colors, pitch, true)
+                painted(std::slice::from_ref(fps), panel_scale, colors, pitch, true)
             } else {
                 let lines = self.lines();
                 let section = if self.picking { Some("Importă salvarea") }
@@ -1336,7 +1344,7 @@ impl Menu {
         let Some(buffers) = &mut self.buffers else { return };
         // A drag moves the copy destination without repainting the panel.
         let (w, h) = match &line {
-            Some(l) => ((l.len() as u32 * CELL.0 + 2 * RIM) * scale, (CELL.1 + 2 * RIM) * scale),
+            Some(l) => ((l.len() as u32 * CELL.0 + 2 * RIM) * panel_scale, (CELL.1 + 2 * RIM) * panel_scale),
             None => size(panel_scale),
         };
         let (w, h) = (w.min(width), h.min(height));
@@ -1387,10 +1395,10 @@ impl Menu {
                                 column += 1;
                             }
                             let start_x = RIM + index as u32 * CELL.0;
-                            let left = (start_x + start) * scale;
-                            let right = ((start_x + column) * scale).min(w);
-                            let top = (RIM + glyph_y) * scale;
-                            let bottom = (top + scale).min(h);
+                            let left = (start_x + start) * panel_scale;
+                            let right = ((start_x + column) * panel_scale).min(w);
+                            let top = (RIM + glyph_y) * panel_scale;
+                            let bottom = (top + panel_scale).min(h);
                             if left < right && top < bottom {
                                 let part = D3D12_BOX { left, top, front: 0, right, bottom, back: 1 };
                                 list.CopyTextureRegion(&to, x + left, y + top, 0, &from, Some(&part));

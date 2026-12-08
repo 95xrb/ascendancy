@@ -167,7 +167,8 @@ internal sealed partial class MainWindow : Form
         var engine = selector.SelectedItem as Engine;
         var pspReady = engine?.Id == "psp" && PspSession.ComponentReady(PspSession.DefaultComponentDirectory);
         var ps2Ready = engine?.Id == "ps2" && Ps2Session.ComponentReady && Ps2Session.BiosPresent;
-        var xboxReady = XboxSeriesProfiles.Contains(engine?.Id) && XboxSeriesSession.ComponentReady;
+        var xboxReady = XboxSeriesProfiles.Contains(engine?.Id) &&
+            XboxSeriesSession.ComponentReady(library.Preferences.XboxEnhancedDirectory);
         run.Enabled = game is not null && (engine?.Id == "nes" || pspReady || ps2Ready || xboxReady);
         menuRun.Enabled = run.Enabled;
         editGame.Enabled = menuEditGame.Enabled = game is not null;
@@ -209,7 +210,8 @@ internal sealed partial class MainWindow : Form
             {
                 OpenPlayer(xbox: true);
                 xboxSeries = new XboxSeriesSession(chosen.Path, video.Handle, engine.Id, preloadXboxShaders,
-                    library.Preferences.XboxEnhancedRenderer && !standardXboxRenderer, xboxTitleArguments);
+                    library.Preferences.XboxEnhancedRenderer && !standardXboxRenderer,
+                    library.Preferences.XboxEnhancedDirectory, xboxTitleArguments);
                 timer.Interval = 32;
                 timer.Start();
                 RefreshState();
@@ -312,7 +314,7 @@ internal sealed partial class MainWindow : Form
                 }
             }
             else if (session.Fit(video.ClientSize, library.Preferences.XboxPicture))
-                status.Text = "Joc în desfășurare.";
+                status.Text = $"Joc în desfășurare · Xbox Series {session.RendererName}";
             return;
         }
         if (!Playing)

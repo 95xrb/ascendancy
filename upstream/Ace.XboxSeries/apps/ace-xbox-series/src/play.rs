@@ -136,6 +136,7 @@ const KEPT: &[&str] = &[
     "VICTORY_FIDELITYFX_DIR",
     "VICTORY_LOG",
     "VICTORY_UCE_PARENT",
+    "VICTORY_BCPACK_TABLES",
 ];
 
 const FG_TYPES: [&str; 3] = ["auto", "dlss", "fsr"];
@@ -1006,6 +1007,7 @@ pub(crate) fn prepare(o: &Play) -> Result<Ready> {
         println!("Log: {}", log.display());
         s.insert("VICTORY_LOG_FILE".to_owned(), log.to_string_lossy().into_owned());
     } else {
+        s.entry("VICTORY_FPS_LINE".to_owned()).or_insert_with(|| "0".to_owned());
         let profile = if series_s { "series-s" } else { "series-x" };
         let resolution = s.get("VICTORY_MENU_RES").map_or("", String::as_str);
         let dlss = s.get("VICTORY_MENU_DLSS").map_or("", String::as_str);

@@ -177,12 +177,15 @@ internal sealed partial class MainWindow
         ]);
         var settings = new ToolStripMenuItem("&Setări");
         var xboxRenderer = new ToolStripMenuItem("Randare Xbox Series");
-        var enhanced = MenuItem("Cu shadere de înlocuire", () => SetXboxRenderer(true));
+        var enhanced = MenuItem("Enhanced", () => SetXboxRenderer(true));
         var standard = MenuItem("Standard", () => SetXboxRenderer(false));
-        xboxRenderer.DropDownItems.AddRange([enhanced, standard]);
+        xboxRenderer.DropDownItems.AddRange([
+            enhanced, standard, new ToolStripSeparator(),
+            MenuItem("Alege dosarul Enhanced…", SelectXboxEnhancedDirectory)
+        ]);
         xboxRenderer.DropDownOpening += (_, _) =>
         {
-            enhanced.Enabled = XboxSeriesSession.EnhancedReady;
+            enhanced.Enabled = XboxSeriesSession.FindEnhanced(library.Preferences.XboxEnhancedDirectory) is not null;
             standard.Enabled = XboxSeriesSession.StandardReady;
             enhanced.Checked = enhanced.Enabled && (library.Preferences.XboxEnhancedRenderer || !standard.Enabled);
             standard.Checked = standard.Enabled && !enhanced.Checked;
@@ -199,6 +202,11 @@ internal sealed partial class MainWindow
         var help = new ToolStripMenuItem("&Ajutor");
         help.DropDownItems.Add(MenuItem("Comenzi de joc…", ShowControls));
         help.DropDownItems.Add(MenuItem("Jurnale Xbox Series", () => OpenFolder(XboxSeriesSession.LogDirectory)));
+        help.DropDownItems.Add(MenuItem("Despre ACE…", () =>
+        {
+            var version = typeof(MainWindow).Assembly.GetName().Version?.ToString(3);
+            MessageBox.Show(this, $"Ascendancy Console Engine {version}", "Despre ACE");
+        }));
         menu.Items.AddRange([system, collection, view, CreateCoverMenu(), settings, help]);
         return menu;
     }
@@ -220,6 +228,25 @@ internal sealed partial class MainWindow
         if (xboxSeries is not null)
             status.Text = "Motorul ales se aplică la repornirea jocului.";
     }
+
+    private void SelectXboxEnhancedDirectory() => Try(() =>
+    {
+        using var dialog = new FolderBrowserDialog
+        {
+            Description = "Alege dosarul care conține " + XboxSeriesSession.EnhancedExecutable,
+            UseDescriptionForTitle = true,
+            SelectedPath = library.Preferences.XboxEnhancedDirectory ?? XboxSeriesSession.DefaultEnhancedDirectory
+        };
+        if (dialog.ShowDialog(this) != DialogResult.OK)
+            return;
+        if (XboxSeriesSession.FindEnhanced(dialog.SelectedPath) is null)
+            throw new FileNotFoundException($"Fișierul {XboxSeriesSession.EnhancedExecutable} lipsește din dosarul ales.");
+        library.Preferences.XboxEnhancedDirectory = dialog.SelectedPath;
+        SetXboxRenderer(true);
+        RefreshState();
+        if (xboxSeries is null)
+            status.Text = "Motorul Enhanced este disponibil.";
+    });
 
     private void OpenFolder(string path) => Try(() =>
     {
