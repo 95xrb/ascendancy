@@ -64,3 +64,11 @@ engines.json
 *.[sS][rR][mM]
 screenshots/
 captures/
+
+# Captured Windows hardware and game diagnostics
+/ACE.Data Logs/
+/Data Logs/
+*.binlog
+*.tlog
+*.etl
+*.wer
