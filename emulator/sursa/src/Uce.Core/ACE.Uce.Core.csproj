@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Ascendancy.Core</AssemblyName>
+    <AssemblyTitle>Ascendancy Core</AssemblyTitle>
+    <Product>Ascendancy Core</Product>
+    <Company>ascendancy</Company>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Uce.Verify" />
+  </ItemGroup>
+</Project>
