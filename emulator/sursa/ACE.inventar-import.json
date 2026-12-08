@@ -1,0 +1,695 @@
+{
+  "imported_at_utc": "2026-11-27T23:32:39.906861+00:00",
+  "archive_count": 63,
+  "source_archive_sha256": "d2a66e930ba7ce10003b24834b19fee8bec835b1901431042523d55e902ae207",
+  "archives": [
+    {
+      "archive": "angr-master.zip",
+      "files": 2260,
+      "directory_entries": 228,
+      "bytes": 21791042,
+      "symbolic_links": [],
+      "former_directory": "angr-master"
+    },
+    {
+      "archive": "AnyPS5-main.zip",
+      "files": 11835,
+      "directory_entries": 1143,
+      "bytes": 118575863,
+      "symbolic_links": [],
+      "former_directory": "AnyPS5-main"
+    },
+    {
+      "archive": "AnyXboxX-main.zip",
+      "files": 925,
+      "directory_entries": 142,
+      "bytes": 14436742,
+      "symbolic_links": [],
+      "former_directory": "AnyXboxX-main"
+    },
+    {
+      "archive": "azahar-master.zip",
+      "files": 2323,
+      "directory_entries": 335,
+      "bytes": 38359661,
+      "symbolic_links": [],
+      "former_directory": "azahar-master"
+    },
+    {
+      "archive": "binaryen-main.zip",
+      "files": 3097,
+      "directory_entries": 106,
+      "bytes": 44496717,
+      "symbolic_links": [],
+      "former_directory": "binaryen-main"
+    },
+    {
+      "archive": "binwalk-master.zip",
+      "files": 302,
+      "directory_entries": 15,
+      "bytes": 8675272,
+      "symbolic_links": [],
+      "former_directory": "binwalk-master"
+    },
+    {
+      "archive": "capstone-next.zip",
+      "files": 3988,
+      "directory_entries": 177,
+      "bytes": 100491261,
+      "symbolic_links": [],
+      "former_directory": "capstone-next"
+    },
+    {
+      "archive": "Cemu-main.zip",
+      "files": 1573,
+      "directory_entries": 240,
+      "bytes": 50050053,
+      "symbolic_links": [],
+      "former_directory": "Cemu-main"
+    },
+    {
+      "archive": "cool_fox-main (1).zip",
+      "files": 262,
+      "directory_entries": 59,
+      "bytes": 8223708,
+      "symbolic_links": [],
+      "former_directory": "cool_fox-main (1)"
+    },
+    {
+      "archive": "cool_fox-main.zip",
+      "files": 257,
+      "directory_entries": 59,
+      "bytes": 7910839,
+      "symbolic_links": [],
+      "former_directory": "cool_fox-main"
+    },
+    {
+      "archive": "cutter-dev.zip",
+      "files": 871,
+      "directory_entries": 62,
+      "bytes": 5854544,
+      "symbolic_links": [],
+      "former_directory": "cutter-dev"
+    },
+    {
+      "archive": "diaphora-master.zip",
+      "files": 375,
+      "directory_entries": 25,
+      "bytes": 15337313,
+      "symbolic_links": [],
+      "former_directory": "diaphora-master"
+    },
+    {
+      "archive": "dnlib-master.zip",
+      "files": 392,
+      "directory_entries": 21,
+      "bytes": 3138527,
+      "symbolic_links": [],
+      "former_directory": "dnlib-master"
+    },
+    {
+      "archive": "dolphin-master.zip",
+      "files": 6670,
+      "directory_entries": 492,
+      "bytes": 63755541,
+      "symbolic_links": [],
+      "former_directory": "dolphin-master"
+    },
+    {
+      "archive": "kelvaroq-main.zip",
+      "files": 190,
+      "directory_entries": 22,
+      "bytes": 5088913,
+      "symbolic_links": [],
+      "former_directory": "kelvaroq-main"
+    },
+    {
+      "archive": "keystone-master.zip",
+      "files": 1095,
+      "directory_entries": 149,
+      "bytes": 26635648,
+      "symbolic_links": [],
+      "former_directory": "keystone-master"
+    },
+    {
+      "archive": "KytyPS5-main.zip",
+      "files": 737,
+      "directory_entries": 102,
+      "bytes": 29095182,
+      "symbolic_links": [],
+      "former_directory": "KytyPS5-main"
+    },
+    {
+      "archive": "leonida-ce-backup-main.zip",
+      "files": 2337,
+      "directory_entries": 69,
+      "bytes": 39704944,
+      "symbolic_links": [],
+      "former_directory": "leonida-ce-backup-main"
+    },
+    {
+      "archive": "LIEF-main.zip",
+      "files": 3756,
+      "directory_entries": 565,
+      "bytes": 44502725,
+      "symbolic_links": [
+        {
+          "path": "LIEF-main/examples/python",
+          "target": "../api/python/examples",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "LIEF-main/examples/rust",
+          "target": "../api/rust/examples/src/bin",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        }
+      ],
+      "former_directory": "LIEF-main"
+    },
+    {
+      "archive": "melonDS-master.zip",
+      "files": 778,
+      "directory_entries": 76,
+      "bytes": 12326431,
+      "symbolic_links": [],
+      "former_directory": "melonDS-master"
+    },
+    {
+      "archive": "miasm-master.zip",
+      "files": 575,
+      "directory_entries": 75,
+      "bytes": 6614271,
+      "symbolic_links": [],
+      "former_directory": "miasm-master"
+    },
+    {
+      "archive": "mirror-master.zip",
+      "files": 4640,
+      "directory_entries": 460,
+      "bytes": 61591768,
+      "symbolic_links": [],
+      "former_directory": "mirror-master"
+    },
+    {
+      "archive": "nexus_[unknowncheats.me]_.zip",
+      "files": 27,
+      "directory_entries": 3,
+      "bytes": 70212,
+      "symbolic_links": [],
+      "former_directory": "nexus_[unknowncheats.me]_"
+    },
+    {
+      "archive": "OpenScarlett-main (1).zip",
+      "files": 267,
+      "directory_entries": 44,
+      "bytes": 3692404,
+      "symbolic_links": [],
+      "former_directory": "OpenScarlett-main (1)"
+    },
+    {
+      "archive": "OpenScarlett-main.zip",
+      "files": 545,
+      "directory_entries": 59,
+      "bytes": 20004441,
+      "symbolic_links": [],
+      "former_directory": "OpenScarlett-main"
+    },
+    {
+      "archive": "parallel-n64-master.zip",
+      "files": 1991,
+      "directory_entries": 171,
+      "bytes": 43536072,
+      "symbolic_links": [],
+      "former_directory": "parallel-n64-master"
+    },
+    {
+      "archive": "pcsx-redux-main.zip",
+      "files": 1219,
+      "directory_entries": 209,
+      "bytes": 68401851,
+      "symbolic_links": [],
+      "former_directory": "pcsx-redux-main"
+    },
+    {
+      "archive": "pcsx2-master.zip",
+      "files": 2818,
+      "directory_entries": 291,
+      "bytes": 129072604,
+      "symbolic_links": [],
+      "former_directory": "pcsx2-master"
+    },
+    {
+      "archive": "PercyScarlett-main.zip",
+      "files": 408,
+      "directory_entries": 122,
+      "bytes": 14161880,
+      "symbolic_links": [],
+      "former_directory": "PercyScarlett-main"
+    },
+    {
+      "archive": "plasma-master.zip",
+      "files": 384,
+      "directory_entries": 14,
+      "bytes": 1651661,
+      "symbolic_links": [],
+      "former_directory": "plasma-master"
+    },
+    {
+      "archive": "ppsspp-master.zip",
+      "files": 3096,
+      "directory_entries": 314,
+      "bytes": 87667614,
+      "symbolic_links": [
+        {
+          "path": "ppsspp-master/ext/vulkan/libvulkan.so",
+          "target": "libvulkan.so.1",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "ppsspp-master/ext/vulkan/libvulkan.so.1",
+          "target": "libvulkan.so.1.3.236",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        }
+      ],
+      "former_directory": "ppsspp-master"
+    },
+    {
+      "archive": "QBDI-dev-next.zip",
+      "files": 612,
+      "directory_entries": 109,
+      "bytes": 4480360,
+      "symbolic_links": [
+        {
+          "path": "QBDI-dev-next/src/Utility/Memory_android.cpp",
+          "target": "Memory_linux.cpp",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "QBDI-dev-next/test/Patch/X86/MemoryAccessTable_X86.cpp",
+          "target": "../X86_64/MemoryAccessTable_X86_64.cpp",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        }
+      ],
+      "former_directory": "QBDI-dev-next"
+    },
+    {
+      "archive": "qiling-master.zip",
+      "files": 863,
+      "directory_entries": 123,
+      "bytes": 11769159,
+      "symbolic_links": [
+        {
+          "path": "qiling-master/AGENT.md",
+          "target": "ARCHITECTURE.md",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "qiling-master/CLAUDE.md",
+          "target": "ARCHITECTURE.md",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        }
+      ],
+      "former_directory": "qiling-master"
+    },
+    {
+      "archive": "radare2-master.zip",
+      "files": 5194,
+      "directory_entries": 495,
+      "bytes": 75800958,
+      "symbolic_links": [
+        {
+          "path": "radare2-master/libr/syscall/d/darwin-arm-32.sdb.txt",
+          "target": "ios-arm-32.sdb.txt",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "radare2-master/libr/syscall/d/darwin-arm-64.sdb.txt",
+          "target": "ios-arm-64.sdb.txt",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        }
+      ],
+      "former_directory": "radare2-master"
+    },
+    {
+      "archive": "Recaf-master.zip",
+      "files": 1804,
+      "directory_entries": 283,
+      "bytes": 20929441,
+      "symbolic_links": [],
+      "former_directory": "Recaf-master"
+    },
+    {
+      "archive": "reko-master.zip",
+      "files": 7354,
+      "directory_entries": 997,
+      "bytes": 357102195,
+      "symbolic_links": [],
+      "former_directory": "reko-master"
+    },
+    {
+      "archive": "revng-develop.zip",
+      "files": 2278,
+      "directory_entries": 375,
+      "bytes": 8907209,
+      "symbolic_links": [
+        {
+          "path": "revng-develop/share/revng/test/tests/invalidation/four-functions.S.add-segment-customname.pre-patch.yml",
+          "target": "four-functions.S.empty.pre-patch.yml",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "revng-develop/share/revng/test/tests/invalidation/four-functions.S.change-segment-filesize.pre-patch.yml",
+          "target": "four-functions.S.empty.pre-patch.yml",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "revng-develop/share/revng/test/tests/invalidation/four-functions.S.remove-preserved-register-to-called.pre-patch.yml",
+          "target": "four-functions.S.empty.pre-patch.yml",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "revng-develop/share/revng/test/tests/invalidation/four-functions.S.remove-preserved-register-to-uncalled.pre-patch.yml",
+          "target": "four-functions.S.empty.pre-patch.yml",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        }
+      ],
+      "former_directory": "revng-develop"
+    },
+    {
+      "archive": "rizin-dev.zip",
+      "files": 4237,
+      "directory_entries": 409,
+      "bytes": 76496029,
+      "symbolic_links": [],
+      "former_directory": "rizin-dev"
+    },
+    {
+      "archive": "rpcs3-master.zip",
+      "files": 2019,
+      "directory_entries": 158,
+      "bytes": 31363730,
+      "symbolic_links": [],
+      "former_directory": "rpcs3-master"
+    },
+    {
+      "archive": "ScarlettPort-main (1).zip",
+      "files": 571,
+      "directory_entries": 105,
+      "bytes": 26486338,
+      "symbolic_links": [],
+      "former_directory": "ScarlettPort-main (1)"
+    },
+    {
+      "archive": "ScarlettPort-main.zip",
+      "files": 571,
+      "directory_entries": 105,
+      "bytes": 26484326,
+      "symbolic_links": [],
+      "former_directory": "ScarlettPort-main"
+    },
+    {
+      "archive": "snowman-master.zip",
+      "files": 1032,
+      "directory_entries": 107,
+      "bytes": 24413795,
+      "symbolic_links": [],
+      "former_directory": "snowman-master"
+    },
+    {
+      "archive": "srcps4.zip",
+      "files": 4529,
+      "directory_entries": 187,
+      "bytes": 46766364168,
+      "symbolic_links": [],
+      "former_directory": "srcps4"
+    },
+    {
+      "archive": "TuxBox-main.zip",
+      "files": 1705,
+      "directory_entries": 171,
+      "bytes": 23524739,
+      "symbolic_links": [],
+      "former_directory": "TuxBox-main"
+    },
+    {
+      "archive": "uce-timing-cli-windows-x64.zip",
+      "files": 14,
+      "directory_entries": 0,
+      "bytes": 1574579,
+      "symbolic_links": [],
+      "former_directory": "uce-timing-cli-windows-x64"
+    },
+    {
+      "archive": "uce-timing-source.zip",
+      "files": 55,
+      "directory_entries": 32,
+      "bytes": 591100,
+      "symbolic_links": [],
+      "former_directory": "uce-timing-source"
+    },
+    {
+      "archive": "VIctory-7900XTX-main.zip",
+      "files": 265,
+      "directory_entries": 62,
+      "bytes": 8153880,
+      "symbolic_links": [],
+      "former_directory": "VIctory-7900XTX-main"
+    },
+    {
+      "archive": "VIctory-Belobug-AMD-a-publier (1).zip",
+      "files": 271,
+      "directory_entries": 62,
+      "bytes": 8347556,
+      "symbolic_links": [],
+      "former_directory": "VIctory-Belobug-AMD-a-publier (1)"
+    },
+    {
+      "archive": "VIctory-Belobug-AMD-a-publier.zip",
+      "files": 269,
+      "directory_entries": 62,
+      "bytes": 8255280,
+      "symbolic_links": [],
+      "former_directory": "VIctory-Belobug-AMD-a-publier"
+    },
+    {
+      "archive": "victory-fork-main.zip",
+      "files": 223,
+      "directory_entries": 47,
+      "bytes": 234869598,
+      "symbolic_links": [],
+      "former_directory": "victory-fork-main"
+    },
+    {
+      "archive": "VIctory-main (1).zip",
+      "files": 191,
+      "directory_entries": 48,
+      "bytes": 4924876,
+      "symbolic_links": [],
+      "former_directory": "VIctory-main (1)"
+    },
+    {
+      "archive": "VIctory-main (2).zip",
+      "files": 210,
+      "directory_entries": 52,
+      "bytes": 5435122,
+      "symbolic_links": [],
+      "former_directory": "VIctory-main (2)"
+    },
+    {
+      "archive": "VIctory-main.zip",
+      "files": 210,
+      "directory_entries": 52,
+      "bytes": 5435122,
+      "symbolic_links": [],
+      "former_directory": "VIctory-main"
+    },
+    {
+      "archive": "VIctory-NVIDIA-959dcaf609052554e41d1188043820242437a070.zip",
+      "files": 279,
+      "directory_entries": 62,
+      "bytes": 8629927,
+      "symbolic_links": [],
+      "former_directory": "VIctory-NVIDIA-959dcaf609052554e41d1188043820242437a070"
+    },
+    {
+      "archive": "VIctory-NVIDIA-main (1).zip",
+      "files": 287,
+      "directory_entries": 63,
+      "bytes": 8800051,
+      "symbolic_links": [],
+      "former_directory": "VIctory-NVIDIA-main (1)"
+    },
+    {
+      "archive": "VIctory-NVIDIA-main.zip",
+      "files": 279,
+      "directory_entries": 62,
+      "bytes": 8629927,
+      "symbolic_links": [],
+      "former_directory": "VIctory-NVIDIA-main"
+    },
+    {
+      "archive": "Vita3K-master.zip",
+      "files": 1186,
+      "directory_entries": 466,
+      "bytes": 16279475,
+      "symbolic_links": [],
+      "former_directory": "Vita3K-master"
+    },
+    {
+      "archive": "VItoriaBr-main.zip",
+      "files": 198,
+      "directory_entries": 47,
+      "bytes": 6006728,
+      "symbolic_links": [],
+      "former_directory": "VItoriaBr-main"
+    },
+    {
+      "archive": "Xbox2Windows-main.zip",
+      "files": 2403,
+      "directory_entries": 37,
+      "bytes": 33597404,
+      "symbolic_links": [],
+      "former_directory": "Xbox2Windows-main"
+    },
+    {
+      "archive": "xcl-main.zip",
+      "files": 361,
+      "directory_entries": 44,
+      "bytes": 13217404,
+      "symbolic_links": [],
+      "former_directory": "xcl-main"
+    },
+    {
+      "archive": "xemu-master.zip",
+      "files": 11361,
+      "directory_entries": 810,
+      "bytes": 148796591,
+      "symbolic_links": [
+        {
+          "path": "xemu-master/rust/bql/build.rs",
+          "target": "../util/build.rs",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/rust/chardev/build.rs",
+          "target": "../util/build.rs",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/rust/hw/char/pl011/build.rs",
+          "target": "../../../util/build.rs",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/rust/hw/core/build.rs",
+          "target": "../../util/build.rs",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/rust/migration/build.rs",
+          "target": "../util/build.rs",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/rust/qom/build.rs",
+          "target": "../util/build.rs",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/rust/system/build.rs",
+          "target": "../util/build.rs",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/subprojects/libvduse/include/atomic.h",
+          "target": "../../../include/qemu/atomic.h",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/subprojects/libvduse/include/compiler.h",
+          "target": "../../../include/qemu/compiler.h",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/subprojects/libvduse/linux-headers/linux",
+          "target": "../../../linux-headers/linux/",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/subprojects/libvduse/standard-headers/linux",
+          "target": "../../../include/standard-headers/linux/",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/subprojects/libvhost-user/include/atomic.h",
+          "target": "../../../include/qemu/atomic.h",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/subprojects/libvhost-user/include/compiler.h",
+          "target": "../../../include/qemu/compiler.h",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        },
+        {
+          "path": "xemu-master/subprojects/libvhost-user/standard-headers/linux",
+          "target": "../../../include/standard-headers/linux",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        }
+      ],
+      "former_directory": "xemu-master"
+    },
+    {
+      "archive": "xenia-master.zip",
+      "files": 1543,
+      "directory_entries": 148,
+      "bytes": 31441542,
+      "symbolic_links": [
+        {
+          "path": "xenia-master/xb",
+          "target": "xenia-build",
+          "stored_as": "link-payload-file",
+          "target_is_member": true
+        }
+      ],
+      "former_directory": "xenia-master"
+    },
+    {
+      "archive": "Xenos-master.zip",
+      "files": 51,
+      "directory_entries": 5,
+      "bytes": 509882,
+      "symbolic_links": [],
+      "former_directory": "Xenos-master"
+    }
+  ],
+  "status": "historical-inventory",
+  "former_import_folder": "surse-importate"
+}

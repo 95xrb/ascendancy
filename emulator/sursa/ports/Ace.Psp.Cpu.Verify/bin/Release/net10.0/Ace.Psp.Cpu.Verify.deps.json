@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Ace.Psp.Cpu.Verify/1.0.0": {
+        "dependencies": {
+          "Ace.Psp.Cpu": "1.0.0"
+        },
+        "runtime": {
+          "Ace.Psp.Cpu.Verify.dll": {}
+        }
+      },
+      "Ace.Psp.Cpu/1.0.0": {
+        "runtime": {
+          "Ace.Psp.Cpu.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Ace.Psp.Cpu.Verify/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Ace.Psp.Cpu/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

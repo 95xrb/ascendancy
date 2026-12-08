@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Ace.Psp.Texture.Verify/1.0.0": {
+        "dependencies": {
+          "Ace.Psp.Texture": "1.0.0"
+        },
+        "runtime": {
+          "Ace.Psp.Texture.Verify.dll": {}
+        }
+      },
+      "Ace.Psp.Texture/1.0.0": {
+        "runtime": {
+          "Ace.Psp.Texture.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Ace.Psp.Texture.Verify/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Ace.Psp.Texture/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "Ace.Ps5.Shader.Verify/1.0.0": {
+        "dependencies": {
+          "Ace.Ps5.Shader": "1.0.0"
+        },
+        "runtime": {
+          "Ace.Ps5.Shader.Verify.dll": {}
+        }
+      },
+      "Ace.Ps5.Shader/1.0.0": {
+        "runtime": {
+          "Ace.Ps5.Shader.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Ace.Ps5.Shader.Verify/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Ace.Ps5.Shader/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,319 @@
+{
+  "inputs": [
+    {
+      "archive": "uce-timing-cli-windows-x64.zip",
+      "state": "reference-only"
+    },
+    {
+      "archive": "uce-timing-source.zip",
+      "archive_revision": "14409b10034b264ea7752f8c5f169daa4db29131",
+      "state": "reference-only"
+    },
+    {
+      "archive": "AnyPS5-main.zip",
+      "archive_revision": "debacdd4d9bc08872ce6a36c354513d4346336dd",
+      "state": "reference-only"
+    },
+    {
+      "archive": "leonida-ce-backup-main.zip",
+      "archive_revision": "",
+      "state": "reference-only"
+    },
+    {
+      "archive": "cool_fox-main.zip",
+      "archive_revision": "754cafc9f0660fcb032d21744b78e1fcd9d74423",
+      "state": "reference-only"
+    },
+    {
+      "archive": "VIctory-Belobug-AMD-a-publier.zip",
+      "archive_revision": "cd8dfc06ace7ccb91a19431e74bc2d0de2a10145",
+      "state": "reference-only"
+    },
+    {
+      "archive": "VIctory-7900XTX-main.zip",
+      "archive_revision": "2de998014dc85ad68cd6422a250400c7084ace57",
+      "state": "reference-only"
+    },
+    {
+      "archive": "VIctory-main.zip",
+      "archive_revision": "64bd58f5fb794216894bc0e33e03a3a64d19c347",
+      "state": "reference-only"
+    },
+    {
+      "archive": "xcl-main.zip",
+      "archive_revision": "8b957bec6f82495aec940944c6bf47faa02db590",
+      "state": "reference-only"
+    },
+    {
+      "archive": "VIctory-main (1).zip",
+      "archive_revision": "63bcca43c6a00a758510398fa43096ce7e4f7df0",
+      "state": "reference-only"
+    },
+    {
+      "archive": "VItoriaBr-main.zip",
+      "archive_revision": "1361e190b7f46df996f00ea1b540ecf66785127f",
+      "state": "reference-only"
+    },
+    {
+      "archive": "victory-fork-main.zip",
+      "archive_revision": "52ac4ec0f8a03f103c146e60228e53612759d435",
+      "state": "reference-only"
+    },
+    {
+      "archive": "kelvaroq-main.zip",
+      "archive_revision": "e062a82e04853bbcae281d166980e0a9b65c975a",
+      "state": "reference-only"
+    },
+    {
+      "archive": "KytyPS5-main.zip",
+      "archive_revision": "b3d8c04844c89f6623e30044e33b570ba357b2f5",
+      "state": "reference-only"
+    },
+    {
+      "archive": "melonDS-master.zip",
+      "archive_revision": "ff972523f8a70e877dd054439876c3c8c6b79197",
+      "state": "reference-only"
+    },
+    {
+      "archive": "TuxBox-main.zip",
+      "archive_revision": "b3184d35e00afc0af30349301a404786d0ea78c0",
+      "state": "reference-only"
+    },
+    {
+      "archive": "PercyScarlett-main.zip",
+      "archive_revision": "e44c465e47ab5b29ca87777cd00875e2ae0d8c0d",
+      "state": "reference-only"
+    },
+    {
+      "archive": "OpenScarlett-main.zip",
+      "archive_revision": "48a98fcd31a9f5d6c8ba344592215c1539d6e7dc",
+      "state": "reference-only"
+    },
+    {
+      "archive": "OpenScarlett-main (1).zip",
+      "archive_revision": "e043ba44c9b894656939f21d4d33ef2c97e5f081",
+      "state": "reference-only"
+    },
+    {
+      "archive": "srcps4.zip",
+      "state": "reference-only"
+    },
+    {
+      "archive": "rpcs3-master.zip",
+      "archive_revision": "0ca5eb0efe50ec4e8aa07892ab86d57842246eb4",
+      "state": "reference-only"
+    },
+    {
+      "archive": "xemu-master.zip",
+      "archive_revision": "76f156ce1fb27ff7cef9009e4e639e682a9c7eef",
+      "state": "reference-only"
+    },
+    {
+      "archive": "xenia-master.zip",
+      "archive_revision": "95a5c3ee250f80c3b9d139658649d9ffb6db3eec",
+      "state": "reference-only"
+    },
+    {
+      "archive": "pcsx-redux-main.zip",
+      "archive_revision": "dbda684a42306bb56de86c245c3c0cc64e70a64d",
+      "state": "reference-only"
+    },
+    {
+      "archive": "pcsx2-master.zip",
+      "archive_revision": "51e3036bdb7cad7ae7e25ad8caa438b06f538c4e",
+      "state": "reference-only"
+    },
+    {
+      "archive": "ppsspp-master.zip",
+      "directory": "upstream/Ace.Psp",
+      "archive_revision": "af637707a442d02b8eb3ef13f091dfb2ed29bf97",
+      "state": "embedded"
+    },
+    {
+      "archive": "Vita3K-master.zip",
+      "archive_revision": "c87e12578749d6267be9b0c669904fe22545b170",
+      "state": "reference-only"
+    },
+    {
+      "archive": "mirror-master.zip",
+      "archive_revision": "1cd2ecd562c5679c3220129259b64d3f38b862cf",
+      "state": "reference-only"
+    },
+    {
+      "archive": "Cemu-main.zip",
+      "archive_revision": "2f49c079da1d50b85cea0ed99aedda58846b3523",
+      "state": "reference-only"
+    },
+    {
+      "archive": "dolphin-master.zip",
+      "archive_revision": "44a1e006d172b426c489581ee1c362b82438438d",
+      "state": "reference-only"
+    },
+    {
+      "archive": "parallel-n64-master.zip",
+      "archive_revision": "9846ba302e440efdad879068518139a337f7a7ed",
+      "state": "reference-only"
+    },
+    {
+      "archive": "azahar-master.zip",
+      "archive_revision": "6d6e846afa7b02f3dd85183a968b40cd1561f700",
+      "state": "reference-only"
+    },
+    {
+      "archive": "ScarlettPort-main.zip",
+      "archive_revision": "a3cb75c3d7010628652939ddc921d93610c25789",
+      "archive_sha256": "f5ea10bfeb7b46e3d947a6f168c23a623e59e17ac78166df60116f8e40f8bdb9",
+      "state": "reference-only"
+    },
+    {
+      "archive": "cool_fox-main (1).zip",
+      "archive_revision": "583108be97434ce9064368b8f9928444b3dfc062",
+      "archive_sha256": "6f553a1fb7e01effd65db57c782a65a2b6831f240d852065eeed3785ccfe778c",
+      "state": "reference-only"
+    },
+    {
+      "archive": "VIctory-Belobug-AMD-a-publier (1).zip",
+      "archive_revision": "4eb6cfdf9e61cb112f1f811344ec0dd309eddd6c",
+      "archive_sha256": "85cd3165d8f4b7382533d4533715311877c1bb39a55261e62e0485ef34df46bc",
+      "state": "reference-only"
+    },
+    {
+      "archive": "VIctory-NVIDIA-main.zip",
+      "archive_revision": "959dcaf609052554e41d1188043820242437a070",
+      "archive_sha256": "c2bfc146fdf232f3da4052858b59bd2389c74509e4cff4c4253fe185341967bb",
+      "state": "reference-only"
+    },
+    {
+      "archive": "VIctory-NVIDIA-959dcaf609052554e41d1188043820242437a070.zip",
+      "archive_revision": "959dcaf609052554e41d1188043820242437a070",
+      "archive_sha256": "75ab1aef615383a9949a2d11ea748e1094f0fe2b23f86051900aefe4016d88d8",
+      "state": "reference-only"
+    },
+    {
+      "archive": "ScarlettPort-main (1).zip",
+      "archive_revision": "d0c0e587cef39e3cfdcb89e1ac04e445021d08df",
+      "archive_sha256": "18cf95de1f17f239a41b5671ecd11999bca00c25d953b29f01c2d66c4d370e0a",
+      "state": "reference-only"
+    },
+    {
+      "archive": "VIctory-NVIDIA-main (1).zip",
+      "archive_revision": "df2daafeb1b2170931cf7a6eddff6de254841d9c",
+      "archive_sha256": "ca21843c09b70b3cf9b3a8cc29fc720a5a5e9e998ef9a4ec77a8c670b0ed4b04",
+      "state": "reference-only"
+    },
+    {
+      "archive": "VIctory-main (2).zip",
+      "archive_revision": "4ad869278a348826516e9c3255ff3fd5a947c7c7",
+      "archive_sha256": "061bdbded0121bcf904d3483314506dfbf455b3535e7dc1540cb7c70fa587b36",
+      "state": "reference-only"
+    },
+    {
+      "archive": "Xbox2Windows-main.zip",
+      "archive_revision": "e1ea515d600c52f7c782995c595f3e4a80a164fd",
+      "archive_sha256": "72e1e161682602a70512d41b6c66edc2c10dad3f2acb62d1dbe63ec6ac9d1d99",
+      "state": "reference-only"
+    },
+    {
+      "archive": "AnyXboxX-main.zip",
+      "archive_revision": "14f488bca62f4cb63294a48324e89b548368ea33",
+      "archive_sha256": "3c1209c7b3a8906ec2eeb98adc17f0277374e40869f564b363edc753d75144e3",
+      "state": "reference-only"
+    }
+  ],
+  "ppsspp_dependencies": [
+    {
+      "path": "assets/debugger",
+      "revision": "9776332f720c854ef26f325a0cf9e32c02115a9c"
+    },
+    {
+      "path": "ext/OpenXR-SDK",
+      "revision": "be392bf6949adeeabad5082aa79d12aacbda781f"
+    },
+    {
+      "path": "ext/SPIRV-Cross",
+      "revision": "f11ba9f0b21ba8fc15153d50a2a1ae31ab1cf8f7"
+    },
+    {
+      "path": "ext/aemu_postoffice",
+      "revision": "5605688fa5b5c8d44934b726a01e0a4cb938bb50"
+    },
+    {
+      "path": "ext/armips",
+      "revision": "62adab4ef30da765f5cf22a451eb08a59c54dc8b"
+    },
+    {
+      "path": "ext/cpu_features",
+      "revision": "fd4ffc1632db7b4e763bd28ffa6fc9d761cf3587"
+    },
+    {
+      "path": "ext/freetype",
+      "revision": "063ed27f481f0bcd3962fd468e1546739d7d285a"
+    },
+    {
+      "path": "ext/glslang",
+      "revision": "50e0708ec3a5c16020c4f845c654b80b8edb80bd"
+    },
+    {
+      "path": "ext/libchdr",
+      "revision": "47d794151b2b64f6aba60304e6480f4f5a2bc24b"
+    },
+    {
+      "path": "ext/lua",
+      "revision": "7648485f14e8e5ee45e8e39b1eb4d3206dbd405a"
+    },
+    {
+      "path": "ext/miniupnp",
+      "revision": "27d13ca9beeb5541f5fbf11959dced03dac39972"
+    },
+    {
+      "path": "ext/nanosvg",
+      "revision": "478dbb8f7ed11c3d9b20b3986a8ee2283f483ef7"
+    },
+    {
+      "path": "ext/rapidjson",
+      "revision": "73063f5002612c6bf64fe24f851cd5cc0d83eef9"
+    },
+    {
+      "path": "ext/rcheevos",
+      "revision": "eea6461f172d37d36b0d56568f13a505e0a9fd86"
+    },
+    {
+      "path": "ext/zstd",
+      "revision": "916e8e70b33317d469a41ee837e47317807815c8"
+    },
+    {
+      "path": "libretro/libretro-common",
+      "revision": "4ed412f88fedd38750c898f75178b4f7d15274fb"
+    }
+  ],
+  "ppsspp_source_patches": [
+    {
+      "file": "Common/Render/Text/draw_text_uwp.cpp",
+      "sha256": "8a584e09027b546b218aa227938cae1169287d862a21210a63a703ea664cae13"
+    },
+    {
+      "file": "Core/Loaders.cpp",
+      "sha256": "4d836a615bcf8fdf1359282a3b8fbd6007de107948eca186fba5dbfb7119d6d2"
+    },
+    {
+      "file": "Core/PSPLoaders.cpp",
+      "sha256": "4cce2f74b0c8abf563cdc3a3a3913077210b6390f6a35b8fa5e99f3e3b452fd6"
+    }
+  ],
+  "xbox_series": {
+    "directory": "upstream/Ace.XboxSeries",
+    "base": "VIctory-NVIDIA-2026.11.28.03.zip",
+    "archive_revision": "f4608f0c5d139e0da4f9a47ecfd4be833d264a39",
+    "archive_sha256": "465008ea27f1c5c4e9a4e615de8c21fca976947b5db022bc37d1a6a8f5ebda09",
+    "integrations": [
+      "Fereastră Xbox integrată în UCE",
+      "Profilurile Series X și Series S din launcherul VIctory-NVIDIA",
+      "Setări Frappé și indicator FPS transparent",
+      "Rezoluția nativă a consolei pentru executabilele fără preset dedicat",
+      "Detectarea manifestului GDK Scarlett și montarea directorului pachetului",
+      "Traducere wave32 pentru shaderul compute a10179ab7eda0dc3",
+      "Dezactivarea bannerului GPU și Frame Generation în UCE",
+      "Control cu mouse și tastatură și editarea tastelor în meniul de pe egal"
+    ]
+  }
+}
