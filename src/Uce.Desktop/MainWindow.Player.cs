@@ -11,10 +11,10 @@ internal sealed partial class MainWindow
     private GameInput? activeGame;
     private Engine? activeEngine;
 
-    private void OpenPlayer()
+    private void OpenPlayer(bool xbox)
     {
-        var picture = library.Preferences.Picture;
-        var window = new GameWindow(video, library.Describe(activeGame!).Title, picture);
+        var picture = xbox ? library.Preferences.XboxPicture : library.Preferences.Picture;
+        var window = new GameWindow(video, library.Describe(activeGame!).Title, picture, xbox);
         playerWindow = window;
         window.StopRequested += () => StopGame("Emulare oprită.");
         window.PauseRequested += TogglePause;
@@ -28,9 +28,13 @@ internal sealed partial class MainWindow
         };
         window.PictureChanged += mode =>
         {
-            library.Preferences.Picture = mode;
+            if (xbox)
+                library.Preferences.XboxPicture = mode;
+            else
+                library.Preferences.Picture = mode;
             video.Picture = mode;
             video.Invalidate();
+            xboxSeries?.Fit(video.ClientSize, mode);
             SaveLibrary();
         };
         video.Picture = picture;

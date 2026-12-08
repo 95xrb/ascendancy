@@ -29,11 +29,12 @@ internal sealed partial class MainWindow : Form
     private GameInput? game;
     private Nes? nes;
     private LibretroSession? retro;
+    private XboxSeriesSession? xboxSeries;
     private WaveAudio? audio;
     private ushort retroInput;
     private int retroStick;
     private double lastFrame;
-    private bool Playing => nes is not null || retro is not null;
+    private bool Playing => nes is not null || retro is not null || xboxSeries is not null;
     private double RefreshHz => retro?.RefreshHz ?? Nes.RefreshHz;
 
     internal MainWindow(string? path)
@@ -166,7 +167,8 @@ internal sealed partial class MainWindow : Form
         var engine = selector.SelectedItem as Engine;
         var pspReady = engine?.Id == "psp" && PspSession.ComponentReady(PspSession.DefaultComponentDirectory);
         var ps2Ready = engine?.Id == "ps2" && Ps2Session.ComponentReady && Ps2Session.BiosPresent;
-        run.Enabled = game is not null && (engine?.Id == "nes" || pspReady || ps2Ready);
+        var xboxReady = XboxSeriesProfiles.Contains(engine?.Id) && XboxSeriesSession.ComponentReady;
+        run.Enabled = game is not null && (engine?.Id == "nes" || pspReady || ps2Ready || xboxReady);
         menuRun.Enabled = run.Enabled;
         editGame.Enabled = menuEditGame.Enabled = game is not null;
         UpdateCoverControls();
@@ -181,8 +183,7 @@ internal sealed partial class MainWindow : Form
             _ when game is null || run.Enabled => "",
             null => "Alege platforma jocului.",
             { Id: "ps2" } when Ps2Session.ComponentReady => "Adaugă BIOS-ul din Setări.",
-            { Id: "psp" or "ps2" } => "Componenta de redare lipsește.",
-            { Id: XboxSeriesProfiles.X or XboxSeriesProfiles.S } => "Disponibil pentru organizare în bibliotecă.",
+            { Id: "psp" or "ps2" or XboxSeriesProfiles.X or XboxSeriesProfiles.S } => "Componenta de redare lipsește.",
             _ => "Redarea pe această platformă este în lucru."
         };
         gameHint.Visible = gameHint.Text.Length > 0;
@@ -196,13 +197,24 @@ internal sealed partial class MainWindow : Form
             StartGame(chosen, engine);
     });
 
-    private void StartGame(GameInput chosen, Engine engine)
+    private void StartGame(GameInput chosen, Engine engine, bool preloadXboxShaders = false, bool standardXboxRenderer = false,
+        string[]? xboxTitleArguments = null)
     {
         StopGame("Se încarcă jocul…");
         activeGame = chosen;
         activeEngine = engine;
         try
         {
+            if (XboxSeriesProfiles.Contains(engine.Id))
+            {
+                OpenPlayer(xbox: true);
+                xboxSeries = new XboxSeriesSession(chosen.Path, video.Handle, engine.Id, preloadXboxShaders,
+                    library.Preferences.XboxEnhancedRenderer && !standardXboxRenderer, xboxTitleArguments);
+                timer.Interval = 32;
+                timer.Start();
+                RefreshState();
+                return;
+            }
             if (engine.Id == "nes")
                 nes = Nes.Open(chosen.Path);
             else
@@ -224,7 +236,7 @@ internal sealed partial class MainWindow : Form
 
     private void StartPlayback()
     {
-        OpenPlayer();
+        OpenPlayer(xbox: false);
         ClearInputs();
         lastFrame = -1 / RefreshHz;
         status.Text = "Joc în desfășurare.";
@@ -244,6 +256,8 @@ internal sealed partial class MainWindow : Form
         audio = null;
         retro?.Dispose();
         retro = null;
+        xboxSeries?.Dispose();
+        xboxSeries = null;
         nes = null;
         video.Clear();
         ClosePlayer();
@@ -275,6 +289,32 @@ internal sealed partial class MainWindow : Form
 
     private void RenderTick()
     {
+        if (xboxSeries is { } session)
+        {
+            playerWindow?.PollXboxKeys(!session.Enhanced);
+            if (session.HasExited)
+            {
+                var code = session.ReportExit();
+                if ((code is XboxSeriesSession.Restart or XboxSeriesSession.RestartWithPreload ||
+                    session.Enhanced && code == XboxSeriesSession.UnsupportedBuild && XboxSeriesSession.StandardReady) &&
+                    activeGame is { } input && activeEngine is { } engine)
+                {
+                    Try(() =>
+                    {
+                        var (next, args) = session.RestartGame(input);
+                        StartGame(next, engine, code == XboxSeriesSession.RestartWithPreload,
+                            standardXboxRenderer: !session.Enhanced || code == XboxSeriesSession.UnsupportedBuild, xboxTitleArguments: args);
+                    });
+                }
+                else
+                {
+                    StopGame(code == 0 ? "Joc închis." : "Jocul s-a oprit. Găsești jurnalul în Ajutor.");
+                }
+            }
+            else if (session.Fit(video.ClientSize, library.Preferences.XboxPicture))
+                status.Text = "Joc în desfășurare.";
+            return;
+        }
         if (!Playing)
             return;
         try
@@ -322,6 +362,8 @@ internal sealed partial class MainWindow : Form
 
     private void ReadKey(KeyEventArgs e, bool down)
     {
+        if (xboxSeries is not null)
+            return;
         if (retro is not null)
         {
             ReadRetroKey(e, down);

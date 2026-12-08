@@ -14,6 +14,8 @@ internal sealed class LibraryPreferences
     public int CoverWidth { get; set; } = 156;
     public bool Sound { get; set; } = true;
     public PictureMode Picture { get; set; } = PictureMode.Wide;
+    public PictureMode XboxPicture { get; set; } = PictureMode.Fill;
+    public bool XboxEnhancedRenderer { get; set; } = true;
     public string? Controller { get; set; }
     public Dictionary<string, GameDetails> Details { get; init; } = new();
 }

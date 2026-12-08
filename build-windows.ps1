@@ -4,7 +4,8 @@ param(
     [string] $PspComponentDirectory,
     [string] $Ps2Core,
     [string] $SdlGamepadLibrary,
-    [string] $WebpCodecDirectory
+    [string] $WebpCodecDirectory,
+    [switch] $IncludeXboxSeries
 )
 
 $ErrorActionPreference = 'Stop'
@@ -66,4 +67,7 @@ if ($WebpCodecDirectory) {
     Copy-Item -LiteralPath $codecs -Destination $ui.FullName -Force
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.md') -Destination $dist -Force
+if ($IncludeXboxSeries) {
+    & (Join-Path $PSScriptRoot 'build-xbox-series.ps1') -DistributionDirectory $dist
+}
 Write-Output $dist

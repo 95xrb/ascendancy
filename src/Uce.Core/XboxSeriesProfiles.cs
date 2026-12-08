@@ -10,6 +10,8 @@ public static class XboxSeriesProfiles
 
     public static bool Contains(string? engine) => engine is X or S;
 
+    public static string ConsoleName(string profile) => profile == S ? "series-s" : "series-x";
+
     public static string? Normalize(string? engine) => engine switch
     {
         "xbox-series-uce" => X,

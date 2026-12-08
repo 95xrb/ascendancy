@@ -24,13 +24,14 @@ internal sealed class GameWindow : Form
 {
     private readonly MenuStrip menu;
     private readonly Control surface;
-    private readonly ToolStripMenuItem pauseItem, saveItem, loadItem;
+    private readonly ToolStripMenuItem pauseItem, captureItem, saveItem, loadItem;
     private Rectangle windowed;
     private int style;
     private PictureMode mode;
-    private bool detached;
+    private bool detached, f11Down, f7Down;
     internal int StateSlot { get; private set; } = 1;
     internal bool Fullscreen { get; private set; }
+    internal bool Xbox { get; }
     internal event Action? StopRequested;
     internal event Action? PauseRequested;
     internal event Action? CaptureRequested;
@@ -39,9 +40,10 @@ internal sealed class GameWindow : Form
     internal event Action? LoadRequested;
     internal event Action<PictureMode>? PictureChanged;
 
-    internal GameWindow(Control surface, string title, PictureMode initialMode)
+    internal GameWindow(Control surface, string title, PictureMode initialMode, bool xbox)
     {
         this.surface = surface;
+        Xbox = xbox;
         mode = initialMode;
         Text = title + " · ACE";
         StartPosition = FormStartPosition.Manual;
@@ -52,7 +54,7 @@ internal sealed class GameWindow : Form
         menu = new MenuStrip { BackColor = AceTheme.Crust, ForeColor = AceTheme.Text, Renderer = new AceTheme.MenuRenderer() };
         var session = new ToolStripMenuItem("Joc");
         pauseItem = Item("Pauză", () => PauseRequested?.Invoke(), "F9");
-        var captureItem = Item("Captură PNG", () => CaptureRequested?.Invoke(), "F8");
+        captureItem = Item("Captură PNG", () => CaptureRequested?.Invoke(), "F8");
         saveItem = Item("Salvează starea", () => SaveRequested?.Invoke(), "F2");
         loadItem = Item("Încarcă starea", () => LoadRequested?.Invoke(), "F4");
         var slots = new ToolStripMenuItem("Slot de stare");
@@ -66,6 +68,7 @@ internal sealed class GameWindow : Form
             for (var index = 0; index < slots.DropDownItems.Count; index++)
                 ((ToolStripMenuItem)slots.DropDownItems[index]).Checked = index + 1 == StateSlot;
         };
+        slots.Enabled = !xbox;
         session.DropDownItems.AddRange([pauseItem, Item("Repornește jocul", () => RestartRequested?.Invoke()),
             captureItem, slots, saveItem, loadItem, new ToolStripSeparator(),
             Item("Oprește jocul", () => StopRequested?.Invoke())]);
@@ -108,11 +111,30 @@ internal sealed class GameWindow : Form
 
     internal void UpdateButtons(bool paused, bool stateSupported)
     {
+        pauseItem.Enabled = !Xbox;
         pauseItem.Text = paused ? "Continuă" : "Pauză";
+        captureItem.Enabled = !Xbox;
         saveItem.Enabled = loadItem.Enabled = stateSupported;
     }
 
     internal void FocusGame() => surface.Focus();
+
+    internal void PollXboxKeys(bool cyclePictureOnF7)
+    {
+        if (GetForegroundWindow() != Handle)
+        {
+            f11Down = f7Down = false;
+            return;
+        }
+        var pressed = GetAsyncKeyState((int)Keys.F11) < 0;
+        if (pressed && !f11Down)
+            ToggleFullscreen();
+        f11Down = pressed;
+        pressed = GetAsyncKeyState((int)Keys.F7) < 0;
+        if (cyclePictureOnF7 && pressed && !f7Down)
+            CyclePicture();
+        f7Down = pressed;
+    }
 
     internal void ToggleFullscreen() => SetFullscreen(!Fullscreen);
 
@@ -155,15 +177,18 @@ internal sealed class GameWindow : Form
 
     protected override bool ProcessCmdKey(ref Message msg, Keys key)
     {
-        switch (key)
+        if (!Xbox)
         {
-            case Keys.F11: ToggleFullscreen(); return true;
-            case Keys.F7: CyclePicture(); return true;
-            case Keys.Escape when Fullscreen: SetFullscreen(false); return true;
-            case Keys.F9: PauseRequested?.Invoke(); return true;
-            case Keys.F8: CaptureRequested?.Invoke(); return true;
-            case Keys.F2 when saveItem.Enabled: SaveRequested?.Invoke(); return true;
-            case Keys.F4 when loadItem.Enabled: LoadRequested?.Invoke(); return true;
+            switch (key)
+            {
+                case Keys.F11: ToggleFullscreen(); return true;
+                case Keys.F7: CyclePicture(); return true;
+                case Keys.Escape when Fullscreen: SetFullscreen(false); return true;
+                case Keys.F9: PauseRequested?.Invoke(); return true;
+                case Keys.F8: CaptureRequested?.Invoke(); return true;
+                case Keys.F2 when saveItem.Enabled: SaveRequested?.Invoke(); return true;
+                case Keys.F4 when loadItem.Enabled: LoadRequested?.Invoke(); return true;
+            }
         }
         return base.ProcessCmdKey(ref msg, key);
     }
@@ -201,4 +226,8 @@ internal sealed class GameWindow : Form
     private static extern int SetWindowLong(nint handle, int index, int value);
     [DllImport("user32.dll")]
     private static extern bool SetWindowPos(nint handle, nint after, int x, int y, int width, int height, uint flags);
+    [DllImport("user32.dll")]
+    private static extern nint GetForegroundWindow();
+    [DllImport("user32.dll")]
+    private static extern short GetAsyncKeyState(int key);
 }

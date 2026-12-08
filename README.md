@@ -13,7 +13,7 @@
   · <a href="#compilare">Compilare</a>
 </p>
 
-## Starea ediției v0.1.0
+## Platforme
 
 ACE scanează dosarele tale de jocuri și organizează colecția în grilă sau listă. Poți căuta după titlu, filtra după platformă ori regiune și personaliza coperțile.
 
@@ -22,7 +22,7 @@ ACE scanează dosarele tale de jocuri și organizează colecția în grilă sau 
 | **NES** | Rulare integrată prin Ascendancy Core pentru cartușe iNES NTSC cu mapper 0. |
 | **PSP** | Rulare cu o componentă compatibilă și fișierele ei de sistem. |
 | **PlayStation 2** | Rulare cu o componentă compatibilă și BIOS propriu. |
-| **Xbox Series X / S** | Identificare și organizare în bibliotecă din `MicrosoftGame.config`. |
+| **Xbox Series X / S** | Identificare din `MicrosoftGame.config` și lansare experimentală cu motorul opțional compilat din sursă. |
 | **Alte platforme** | Identificarea formatelor acceptate de bibliotecă. |
 
 ## Cerințe
@@ -39,6 +39,8 @@ ACE scanează dosarele tale de jocuri și organizează colecția în grilă sau 
 
 Folosește `F11` pentru ecran complet și `F7` pentru proporțiile imaginii. Maparea tastelor este în **Ajutor → Comenzi de joc…**.
 
+Pachetul descărcabil **v0.1.0** oferă indexare pentru Xbox Series. Pentru lansare, folosește pașii de compilare de mai jos.
+
 <details>
 <summary>Configurare PSP și PlayStation 2</summary>
 
@@ -53,7 +55,8 @@ Folosește `F11` pentru ecran complet și `F7` pentru proporțiile imaginii. Map
 | --- | --- |
 | **ACE nu pornește** | Extrage tot ZIP-ul și pornește `ace.exe` lângă DLL-urile incluse. |
 | **Jocul nu apare** | Verifică filtrele bibliotecii și apasă `F5` pentru o scanare nouă. |
-| **Pornește jocul e dezactivat** | Confirmă platforma și, pentru PSP sau PS2, verifică DLL-ul și fișierele de sistem. |
+| **Pornește jocul e dezactivat** | Confirmă platforma și verifică dacă ai instalat componenta de redare corespunzătoare. |
+| **O sesiune Xbox Series se închide** | Verifică jurnalul din **Ajutor → Jurnale Xbox Series**. |
 
 Pentru un [raport de eroare](https://github.com/95xrb/ascendancy/issues), include versiunea ACE, platforma, formatul fișierului și pașii de reproducere.
 
@@ -67,6 +70,18 @@ Cu .NET SDK 10 și PowerShell 7, rulează din rădăcina repository-ului.
 
 Executabilele sunt generate în `publish/ACE-Windows-x64`. Folosește `ace-cli.exe --help` pentru comenzile de inspecție și analiză.
 
+### Motor Xbox Series
+
+Instalează Rust prin rustup și Visual Studio Build Tools cu pachetul **Desktop development with C++**. Din rădăcina repository-ului, rulează:
+
+```powershell
+./build-windows.ps1 -IncludeXboxSeries
+```
+
+Scriptul pune `Ace.XboxSeries.exe` în `publish/ACE-Windows-x64/components/xbox-series`. Pornește `ace.exe` din acel pachet și adaugă dosarul propriu al jocului care conține `MicrosoftGame.config`. Motorul este experimental. Traseele de randare care folosesc mesh shaders cer o placă video cu suport mesh shaders și Shader Model 6.6.
+
+Titlurile care folosesc texturi BCPack necesită tabelele formatului, furnizate separat ca `bcpack-tables.bin` lângă componentă sau prin calea din `VICTORY_BCPACK_TABLES`.
+
 <details>
 <summary>Teste</summary>
 
@@ -78,3 +93,5 @@ dotnet run --project ports/Ace.Ps5.Shader.Verify -c Release
 ```
 
 </details>
+
+Vezi [changelog-ul](CHANGELOG.md) pentru schimbările față de pachetul v0.1.0.

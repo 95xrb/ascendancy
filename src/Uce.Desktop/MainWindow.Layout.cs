@@ -176,16 +176,29 @@ internal sealed partial class MainWindow
             favorites, titles, new ToolStripSeparator(), menuPlayer, menuFullscreen
         ]);
         var settings = new ToolStripMenuItem("&Setări");
+        var xboxRenderer = new ToolStripMenuItem("Randare Xbox Series");
+        var enhanced = MenuItem("Cu shadere de înlocuire", () => SetXboxRenderer(true));
+        var standard = MenuItem("Standard", () => SetXboxRenderer(false));
+        xboxRenderer.DropDownItems.AddRange([enhanced, standard]);
+        xboxRenderer.DropDownOpening += (_, _) =>
+        {
+            enhanced.Enabled = XboxSeriesSession.EnhancedReady;
+            standard.Enabled = XboxSeriesSession.StandardReady;
+            enhanced.Checked = enhanced.Enabled && (library.Preferences.XboxEnhancedRenderer || !standard.Enabled);
+            standard.Checked = standard.Enabled && !enhanced.Checked;
+        };
         menuEditGame.Click += (_, _) => ShowGameDetailsEditor();
         settings.DropDownItems.AddRange([
             MenuItem("Preferințe…", ShowSettings),
             MenuItem("Controler…", ShowController),
+            xboxRenderer,
             menuEditGame,
             MenuItem("Dosar BIOS PlayStation 2", () => OpenFolder(Ps2Session.BiosDirectory)),
             MenuItem("Dosar de salvări", () => OpenFolder(SaveDirectory))
         ]);
         var help = new ToolStripMenuItem("&Ajutor");
         help.DropDownItems.Add(MenuItem("Comenzi de joc…", ShowControls));
+        help.DropDownItems.Add(MenuItem("Jurnale Xbox Series", () => OpenFolder(XboxSeriesSession.LogDirectory)));
         menu.Items.AddRange([system, collection, view, CreateCoverMenu(), settings, help]);
         return menu;
     }
@@ -199,6 +212,14 @@ internal sealed partial class MainWindow
 
     private static string SaveDirectory => Environment.GetEnvironmentVariable("UCE_SAVE_PATH") ??
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AscendancyConsoleEngine", "saves");
+
+    private void SetXboxRenderer(bool enhanced)
+    {
+        library.Preferences.XboxEnhancedRenderer = enhanced;
+        SaveLibrary();
+        if (xboxSeries is not null)
+            status.Text = "Motorul ales se aplică la repornirea jocului.";
+    }
 
     private void OpenFolder(string path) => Try(() =>
     {
@@ -314,7 +335,8 @@ internal sealed partial class MainWindow
         var help = LabelFor(
             "NES   Săgeți / Z și X / Enter și Shift\n\n" +
             "PSP și PS2   I/J/K/L pentru stick / Z, X, A, S pentru butoane\n" +
-            "Săgeți pentru D-Pad / Q și W pentru L și R / Enter și Shift", 10, AceTheme.Text);
+            "Săgeți pentru D-Pad / Q și W pentru L și R / Enter și Shift\n\n" +
+            "Xbox Series   Controler / Enter pentru A / = pentru setări", 10, AceTheme.Text);
         help.Padding = new Padding(20);
         dialog.Controls.Add(help);
         dialog.ShowDialog(this);

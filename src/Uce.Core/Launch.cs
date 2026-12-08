@@ -305,7 +305,7 @@ public static class Launch
         if (engine.Id == "nes")
             throw new ArgumentException("NES folosește nucleul integrat.");
         if (XboxSeriesProfiles.Contains(engine.Id))
-            throw new ArgumentException("Proiectele Xbox Series pot fi organizate în biblioteca ACE.");
+            throw new ArgumentException("Pornește titlul Xbox Series din aplicația ACE.");
         if (Path.GetExtension(executable).ToLowerInvariant() != ".exe" || !File.Exists(executable))
             throw new FileNotFoundException($"Configurează executabilul Windows pentru {engine.Platform}.");
         if (Path.GetExtension(path).Equals(".pkg", StringComparison.OrdinalIgnoreCase))
